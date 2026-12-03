@@ -1,0 +1,6 @@
+LASSO_ALL balanced accuracy 0.8533  95% CI 0.8332 to 0.8714
+LASSO_ALL - IGR_cv: +0.0851 (95% +0.0607 to +0.1106)
+HGB_ALL - LASSO_ALL: +0.0348 (95% +0.0213 to +0.0493)
+HGB_ALL - IGR_cv: +0.1200 (95% +0.0941 to +0.1470)
+Lasso beats cutoff in 83 of 118 wells
+HGB beats Lasso in 85 of 118 wells
