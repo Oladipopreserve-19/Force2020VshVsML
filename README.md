@@ -2,10 +2,39 @@
 
 Code and results comparing classical shale-volume (Vsh) estimators with machine learning for sandstone/shale classification on **118 Norwegian North Sea wells** (FORCE 2020 dataset).
 
-**Author:** Oladipo Preserve Oluwadimimu, University of Ilorin · ORCID [0009-0008-3770-1704](https://orcid.org/0009-0008-3770-1704)
+**Author:** Oladipo Preserve Oluwadimimu, independent researcher · ORCID [0009-0008-3770-1704](https://orcid.org/0009-0008-3770-1704)
 **Preprint:** EarthArXiv, https://doi.org/10.31223/X5FN7N
 
-## Main results (held-out wells, balanced accuracy, sandstone vs shale)
+## Revised analysis (version 2.0.0)
+
+The folder `Revision JAG/` holds the revised analysis that replaces the results below. Changes: gamma-ray endpoints are picked from every valid sample in each well without using labels; cutoffs are fitted on training wells only; classifiers restricted to gamma ray get the same normalised index as the cutoff; 95% intervals come from bootstrapping wells; a Lasso logistic regression baseline is added.
+
+| Method (held-out wells, all samples) | Balanced accuracy (95% interval) |
+|---|---|
+| Gradient boosting, all logs and depth | 0.888 (0.871 to 0.904) |
+| Lasso logistic regression, all logs and depth | 0.853 (0.833 to 0.871) |
+| Neutron-density cutoff fitted on training wells | 0.775 (0.743 to 0.806) |
+| Linear gamma-ray cutoff fitted on training wells | 0.768 (0.741 to 0.794) |
+| Gradient boosting, gamma-ray index only | 0.768 (0.742 to 0.794) |
+
+* With one normalised gamma-ray log, gradient boosting equals a fitted cutoff.
+* Larionov and Clavier forms give the same accuracy as the linear index once the cutoff is fitted.
+* All logs and depth add +0.120 over the cutoff; Lasso recovers about 70% of that gain.
+* Gradient boosting beats the cutoff in 95 of 118 wells.
+
+Run, after the version 1 steps below (`01_load.py` and `02_classical.py`, `03_ml.py` produce the inputs):
+
+```bash
+.venv/bin/python -I "Revision JAG/code/10_fair_tests.py"   # cutoffs and classifiers, bootstrap intervals
+.venv/bin/python -I "Revision JAG/code/12_lasso.py"        # Lasso baseline
+.venv/bin/python -I "Revision JAG/code/13_figures.py"      # figures in Revision JAG/figures_v2
+```
+
+Outputs: `Revision JAG/data/*.csv` and `lasso_results.txt`, figures as PDF, TIFF and PNG in `Revision JAG/figures_v2/`.
+
+## Version 1 results (superseded)
+
+Held-out wells, balanced accuracy, sandstone vs shale:
 
 | Method | Balanced accuracy |
 |---|---|
