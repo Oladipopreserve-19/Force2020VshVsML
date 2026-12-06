@@ -1,0 +1,32 @@
+{
+  "title": "Why gamma-ray shale cutoffs fail: low-gamma-ray mudstones, log value and cutoff transfer in 118 North Sea wells: code and results",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Oladipo, Preserve Oluwadimimu",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0008-3770-1704"
+    }
+  ],
+  "description": "Code, derived results and figures comparing five classical shale-volume estimators (linear gamma-ray index, Larionov Tertiary and older rocks, Clavier, neutron-density) with tree-based classifiers for sandstone/shale classification on the FORCE 2020 dataset (118 Norwegian North Sea wells), evaluated on held-out wells. Input data: FORCE 2020, doi:10.5281/zenodo.4351156. Version 2.0.0 adds the revised analysis in 'Revision JAG/': endpoints picked without labels, cutoffs fitted on training wells only, matched gamma-ray inputs for classifiers and cutoffs, bootstrap intervals over wells, a Lasso logistic regression baseline and journal-style figures. It supersedes the results of version 1.0.0. Version 3.0.0 adds 'Revision_v3/': an analysis of where and why the fitted gamma-ray cutoff fails (by depth, stratigraphic group, formation, photoelectric factor and shale gamma ray), the accuracy gained by adding each log, the cost of transferring a cutoff between stratigraphic groups, and accuracy against the number of interpreted training wells, with Figures 1 to 9.",
+  "license": "MIT",
+  "keywords": [
+    "petrophysics",
+    "shale volume",
+    "gamma ray",
+    "machine learning",
+    "lithology",
+    "North Sea",
+    "FORCE 2020",
+    "measurement uncertainty",
+    "calibration transfer"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.4351156",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ],
+  "version": "3.0.0"
+}

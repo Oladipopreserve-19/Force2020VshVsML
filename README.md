@@ -1,9 +1,29 @@
-# When is a gamma-ray cutoff enough?
+# Why gamma-ray shale cutoffs fail
 
 Code and results comparing classical shale-volume (Vsh) estimators with machine learning for sandstone/shale classification on **118 Norwegian North Sea wells** (FORCE 2020 dataset).
 
 **Author:** Oladipo Preserve Oluwadimimu, independent researcher · ORCID [0009-0008-3770-1704](https://orcid.org/0009-0008-3770-1704)
 **Preprint:** EarthArXiv, https://doi.org/10.31223/X5FN7N
+
+## Error analysis, log value and cutoff transfer (version 3.0.0)
+
+The folder `Revision_v3/` holds the analysis for the version of the paper titled "Why gamma-ray shale cutoffs fail: low-gamma-ray mudstones, log value and cutoff transfer in 118 North Sea wells". It builds on the version 2 predictions and asks where and why the fitted gamma-ray cutoff fails.
+
+* 81% of cutoff errors are shale classified as sand, and 79% lie in the Shetland, Rogaland, Hordaland and Nordland groups.
+* Shale error falls from 31% at 1.5 to 2 km to 12% below 4 km as shale gamma ray rises; it is 30% in calcareous shales against 8% in non-calcareous shales.
+* Adding logs to the gamma-ray index: neutron porosity 0.829, density 0.856, all logs 0.888 balanced accuracy.
+* Fitted cutoffs are 0.33 to 0.47 in the young groups and 0.51 to 0.62 in the older ones; moving a cutoff between groups costs up to 0.15.
+* A multi-log classifier needs about five interpreted wells to match the cutoff and twenty to clearly beat it.
+
+Run, after the version 2 steps below. `15_causes.py` also needs the NPD (Sodir) lithostratigraphic group and formation tops, saved as `data/lithostrat_groups.xlsx` and `data/lithostrat_formations.xlsx` from https://factpages.sodir.no (not redistributed here).
+
+```bash
+.venv/bin/python -I Revision_v3/code/15_causes.py              # error causes by depth, group, formation, PEF
+.venv/bin/python -I Revision_v3/code/16_logs_transfer_size.py  # log value, cutoff transfer, training size
+.venv/bin/python -I Revision_v3/code/17_figures.py             # Figures 1 to 9 in Revision_v3/figures
+```
+
+Outputs: `Revision_v3/data/*.csv` and logs, figures as PDF, TIFF and PNG in `Revision_v3/figures/`.
 
 ## Revised analysis (version 2.0.0)
 

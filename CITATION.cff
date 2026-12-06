@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite them as below."
-title: "When is a gamma-ray cutoff enough? Classical shale-volume estimators against machine learning on 118 North Sea wells: code and results"
+title: "Why gamma-ray shale cutoffs fail: low-gamma-ray mudstones, log value and cutoff transfer in 118 North Sea wells: code and results"
 authors:
   - family-names: Oladipo
     given-names: Preserve Oluwadimimu
     affiliation: "Independent Researcher, Ilorin, Nigeria"
     orcid: "https://orcid.org/0009-0008-3770-1704"
-version: 2.0.0
-date-released: 2026-12-03
+version: 3.0.0
+date-released: 2026-12-06
 license: MIT
 repository-code: "https://github.com/Oladipopreserve-19/Force2020VshVsML"
 keywords: [petrophysics, shale volume, gamma ray, machine learning, lithology, North Sea, FORCE 2020]

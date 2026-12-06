@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+.DS_Store
+# raw and intermediate data: download from Zenodo, regenerate with the scripts
+data/*.zip
+data/*.pkl
+data/*.xlsx
+# unpublished manuscript
+draft/
+example_output/
+example_input/
+submission CAGEO/
+**/*.pkl
+# revision: unpublished manuscript files and build helper
+Revision JAG/*.docx
+Revision JAG/*.md
+Revision JAG/.orig.sha
+Revision JAG/log.txt
+Revision JAG/figures/
+Revision JAG/code/11_build.py
+code/07_export.py
+code/08_eartharxiv.py
+code/09_CAGEO_package.py
+Revision_v3/*.docx
+Revision_v3/*.md
+Revision_v3/Measurement_submission/
