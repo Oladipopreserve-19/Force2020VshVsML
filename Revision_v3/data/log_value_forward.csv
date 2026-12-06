@@ -1,0 +1,7 @@
+inputs,added,balanced_accuracy
+IGR + neutron,neutron,0.8287
+IGR + density + neutron,density,0.8563
+IGR + density + neutron + PEF,PEF,0.8593
+IGR + density + neutron + PEF + caliper,caliper,0.8615
+IGR + density + neutron + sonic + PEF + caliper,sonic,0.868
+IGR + density + neutron + sonic + PEF + resistivity + caliper,resistivity,0.8703

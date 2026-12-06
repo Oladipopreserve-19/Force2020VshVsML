@@ -1,0 +1,94 @@
+('IGR only', np.float64(0.7681319712063364))
+('IGR + density', np.float64(0.7819422828169686))
+('IGR + neutron', np.float64(0.8286899680765886))
+('IGR + sonic', np.float64(0.8023024877532807))
+('IGR + PEF', np.float64(0.7752983918585343))
+('IGR + resistivity', np.float64(0.7993941862625678))
+('IGR + caliper', np.float64(0.8041441016545472))
+fwd ('IGR + neutron', 'neutron', np.float64(0.8286899680765886))
+fwd ('IGR + density + neutron', 'density', np.float64(0.8562938469687822))
+fwd ('IGR + density + neutron + PEF', 'PEF', np.float64(0.859309884074185))
+fwd ('IGR + density + neutron + PEF + caliper', 'caliper', np.float64(0.8615490812781765))
+fwd ('IGR + density + neutron + sonic + PEF + caliper', 'sonic', np.float64(0.8680345460312083))
+fwd ('IGR + density + neutron + sonic + PEF + resistivity + caliper', 'resistivity', np.float64(0.8702950641502871))
+              Nordland  Hordaland  Rogaland  Shetland  Cromer Knoll  Viking  Dunlin  Vestland   Baat  Hegre  fitted_cutoff
+Nordland         0.853      0.823     0.782     0.677         0.702   0.765   0.830     0.811  0.814  0.784           0.38
+Hordaland        0.849      0.822     0.778     0.671         0.701   0.734   0.794     0.753  0.792  0.733           0.33
+Rogaland         0.833      0.795     0.766     0.603         0.777   0.819   0.868     0.884  0.830  0.843           0.47
+Shetland         0.851      0.821     0.775     0.651         0.743   0.781   0.833     0.830  0.819  0.785           0.39
+Cromer Knoll     0.810      0.763     0.760     0.599         0.767   0.838   0.901     0.909  0.833  0.862           0.56
+Viking           0.800      0.743     0.737     0.585         0.770   0.843   0.906     0.912  0.824  0.849           0.60
+Dunlin           0.790      0.729     0.718     0.577         0.765   0.843   0.908     0.906  0.818  0.843           0.62
+Vestland         0.811      0.756     0.755     0.591         0.767   0.841   0.902     0.905  0.828  0.850           0.57
+Baat             0.827      0.786     0.789     0.625         0.768   0.827   0.887     0.901  0.835  0.855           0.51
+Hegre            0.828      0.774     0.770     0.609         0.772   0.837   0.892     0.908  0.830  0.835           0.54
+size (2, 0, np.float64(0.6934319540632108), np.float64(0.7316906332501605))
+size (2, 1, np.float64(0.720501993998677), np.float64(0.7465189013899247))
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/_utils.py", line 109, in __call__
+    return self.func(**kwargs)
+           ~~~~~~~~~^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/utils/parallel.py", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py", line 82, in _find_binning_thresholds
+    bin_thresholds = sliding_window_view(distinct_values, 2).mean(axis=1)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/numpy/lib/_stride_tricks_impl.py", line 439, in sliding_window_view
+    raise ValueError(
+        'window shape cannot be larger than input array shape')
+ValueError: window shape cannot be larger than input array shape
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/Revision_v3/code/16_logs_transfer_size.py", line 57, in <module>
+    pa[te] = hgb().fit(d.iloc[m][A], y[m]).predict(d.iloc[te][A])
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py", line 603, in fit
+    X_binned_train = self._bin_data(
+        X_train, sample_weight_train, is_training_data=True
+    )
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py", line 1122, in _bin_data
+    X_binned = self._bin_mapper.fit_transform(
+        X, sample_weight=sample_weight
+    )  # F-aligned array
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/utils/_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/base.py", line 969, in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py", line 287, in fit
+    non_cat_thresholds = Parallel(n_jobs=self.n_threads, backend="threading")(
+        delayed(_find_binning_thresholds)(
+    ...<3 lines>...
+        if not self.is_categorical_[f_idx]
+    )
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/sklearn/utils/parallel.py", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/preserve/Documents/PRESERVE SCHOLARSHIP/Preprint5_FORCE/.venv/lib/python3.15/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+ValueError: window shape cannot be larger than input array shape
