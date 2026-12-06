@@ -3,7 +3,8 @@
 Code and results comparing classical shale-volume (Vsh) estimators with machine learning for sandstone/shale classification on **118 Norwegian North Sea wells** (FORCE 2020 dataset).
 
 **Author:** Oladipo Preserve Oluwadimimu, independent researcher · ORCID [0009-0008-3770-1704](https://orcid.org/0009-0008-3770-1704)
-**Preprint:** EarthArXiv, https://doi.org/10.31223/X5FN7N
+**Preprint:** EarthArXiv, https://doi.org/10.31223/X5FN7N  
+**Code (this version, 3.0.0):** Zenodo, https://doi.org/10.5281/zenodo.24886465 (earlier versions: 2.0.0, https://doi.org/10.5281/zenodo.24777168; 1.0.0, https://doi.org/10.5281/zenodo.24387692)
 
 ## Error analysis, log value and cutoff transfer (version 3.0.0)
 
